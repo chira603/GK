@@ -81,7 +81,7 @@ function init(root,D){
  D.items.forEach((it,i)=>{const col=gcol[it.g]||PAL[0];const g=el('g',{class:'pin',transform:`translate(${it.x} ${it.y})`},pl);const sc=el('g',{},g);
   g.style.setProperty('--pc',col);g.style.setProperty('--d',(.4+i*Math.min(.06,3/D.items.length))+'s');
   el('circle',{class:'rg',r:7},sc);el('circle',{class:'b',r:8.5},sc);
-  const t=el('text',{class:'n',y:3},sc);t.textContent=D.items.length<=60&&D.icon?D.icon:(i+1);
+  const t=el('text',{class:'n',y:3},sc);t.textContent=D.items.length<=60&&D.icon?D.icon:'';
   const lb=el('text',{class:'lb',y:-13},sc);lb.textContent=it.n.length>24?it.n.slice(0,23)+'…':it.n;
   el('circle',{r:15,fill:'transparent'},sc);it.node=g;it.sc=sc;g.onclick=e=>{e.stopPropagation();select(it,true)}});
  const fl=h('div','fl',stage),bz=h('button','',fl,'＋'),bm=h('button','',fl,'－'),bRe=h('button','',fl,'⤢'),bLab=h('button','',fl,'🏷');
